@@ -6,3 +6,4 @@ statsmodels==0.15.0
 linearmodels==7.1
 matplotlib==3.11.2
 requests==2.34.2
+pyshp==3.2.0

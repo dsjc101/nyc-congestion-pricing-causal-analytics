@@ -55,6 +55,7 @@ pydantic==2.14.4
 pydantic_core==2.50.5
 pyhdfe==0.2.1
 pyparsing==3.3.4
+pyshp==3.2.0
 python-dateutil==2.9.0.post0
 python-dotenv==1.2.4
 python-slugify==9.2.1
