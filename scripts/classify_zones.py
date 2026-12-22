@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 from collections import Counter
 import csv
 from pathlib import Path
@@ -430,8 +431,38 @@ def plot_manhattan_map(
     plt.close(fig)
 
 
+def parse_args() -> argparse.Namespace:
+    """Parse CLI arguments."""
+    parser = argparse.ArgumentParser(
+        description="Propose taxi zone classifications from 2025 fee shares and shapefile."
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite docs/zone_classification.csv even if the approved column is already populated.",
+    )
+    return parser.parse_args()
+
+
+def has_approved_values() -> bool:
+    """Return True if docs/zone_classification.csv exists with any non-empty approved value."""
+    if not OUT_CSV.exists():
+        return False
+    with OUT_CSV.open("r", newline="", encoding="utf-8") as fh:
+        return any((row.get("approved") or "").strip() != "" for row in csv.DictReader(fh))
+
+
 def main() -> None:
     """Run shapefile extraction, audit, DuckDB fee share aggregation, CSV output, and map plot."""
+    args = parse_args()
+    if has_approved_values() and not args.force:
+        print(
+            f"ERROR: {OUT_CSV.as_posix()} already has populated 'approved' values. "
+            "Refusing to overwrite; pass --force to regenerate.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
     extract_shapefile()
     csv_rows, sf, audit = load_lookup_and_shapefile()
     print_mismatch_report(audit)
