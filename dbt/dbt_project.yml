@@ -12,7 +12,7 @@ clean-targets:
   - "dbt_packages"
 
 vars:
-  dev_mode: true
+  dev_mode: false
 
 models:
   nyc_congestion_pricing:
