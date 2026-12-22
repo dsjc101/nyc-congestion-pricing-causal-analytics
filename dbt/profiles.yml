@@ -1,0 +1,10 @@
+nyc_congestion_pricing:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: 'data/warehouse/nyc.duckdb'
+      threads: 4
+      settings:
+        memory_limit: '9.4GB'
+        temp_directory: 'data/warehouse/duckdb_tmp'

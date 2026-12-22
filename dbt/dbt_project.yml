@@ -1,0 +1,20 @@
+name: 'nyc_congestion_pricing'
+version: '1.0.0'
+
+profile: 'nyc_congestion_pricing'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  dev_mode: true
+
+models:
+  nyc_congestion_pricing:
+    staging:
+      +materialized: view
