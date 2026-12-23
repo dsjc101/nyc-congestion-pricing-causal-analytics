@@ -1,0 +1,63 @@
+/// Calendar date dimension covering 2023-01-01 through 2025-12-31.
+table Date
+	lineageTag: 9d7cdaee-d656-49bd-85a2-4fb45f1e8b6e
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isUnique
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: ed269b33-a369-4361-80c4-a8a7e7e50100
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: fb1b987a-59f8-4cb2-9296-c657c7290a10
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	column MonthNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7b08e9bd-1371-4744-84fb-f3e10faa921f
+		summarizeBy: none
+		sourceColumn: [MonthNumber]
+
+	column MonthName
+		dataType: string
+		lineageTag: 1a5b2e27-ff5d-46e7-8873-b8fdc5696a67
+		summarizeBy: none
+		sourceColumn: [MonthName]
+		sortByColumn: MonthNumber
+
+	column YearMonthSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e9e4a667-d154-4856-a476-a75123071a60
+		summarizeBy: none
+		sourceColumn: [YearMonthSort]
+
+	column YearMonth
+		dataType: string
+		lineageTag: 430a3949-cb3c-4d95-9627-9db561df26ba
+		summarizeBy: none
+		sourceColumn: [YearMonth]
+		sortByColumn: YearMonthSort
+
+	partition Date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2023, 1, 1 ), DATE ( 2025, 12, 31 ) ),
+				    "Year", YEAR ( [Date] ),
+				    "MonthNumber", MONTH ( [Date] ),
+				    "MonthName", FORMAT ( [Date], "mmm" ),
+				    "YearMonth", FORMAT ( [Date], "yyyy-mm" ),
+				    "YearMonthSort", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+				)
+

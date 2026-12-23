@@ -1,0 +1,212 @@
+/// Pre-registered DiD estimates parsed from docs/*results.md (Step 5a, 5b, 5c).
+table estimates
+	lineageTag: 7be0f1f4-7981-40c7-adab-00f177119090
+
+	measure 'Estimate Value' = SELECTEDVALUE ( estimates[estimate] )
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 5f785628-8c82-4b08-b81e-d2f513db88a4
+
+	measure 'Headline Trips Display' =
+			VAR _e = CALCULATE ( MAX ( estimates[estimate] ), estimates[outcome] = "Trips", estimates[is_headline] = TRUE () )
+			RETURN FORMAT ( _e, "+0.00;-0.00;0.00" ) & "%"
+		lineageTag: 38314e23-2e03-4412-ab5f-fbf8fbe1113c
+
+	measure 'Headline Speed Display' =
+			VAR _e = CALCULATE ( MAX ( estimates[estimate] ), estimates[outcome] = "Speed", estimates[is_headline] = TRUE () )
+			RETURN FORMAT ( _e, "+0.00;-0.00;0.00" ) & "%"
+		lineageTag: 74745154-f119-425a-8084-acc9a4815aba
+
+	measure 'Headline Driver Pay Display' =
+			VAR _e = CALCULATE ( MAX ( estimates[estimate] ), estimates[outcome] = "Driver Pay per Trip Hour", estimates[is_headline] = TRUE () )
+			RETURN FORMAT ( _e, "+0.00;-0.00;0.00" ) & "%"
+		lineageTag: 1f20b196-648d-4462-9765-0155be09f2d2
+
+	measure 'Headline Tip Rate Display' =
+			VAR _e = CALCULATE ( MAX ( estimates[estimate] ), estimates[outcome] = "Tip Rate", estimates[is_headline] = TRUE () )
+			RETURN FORMAT ( _e, "+0.0000;-0.0000;0.0000" ) & " pp"
+		lineageTag: 97fe1ad8-13fd-44ef-8459-091794a3ff2e
+
+	measure 'Headline Trips Subtitle' =
+			VAR _lo = CALCULATE ( MAX ( estimates[ci_low] ), estimates[outcome] = "Trips", estimates[is_headline] = TRUE () )
+			VAR _hi = CALCULATE ( MAX ( estimates[ci_high] ), estimates[outcome] = "Trips", estimates[is_headline] = TRUE () )
+			VAR _p = CALCULATE ( MAX ( estimates[p_value] ), estimates[outcome] = "Trips", estimates[is_headline] = TRUE () )
+			RETURN "95% CI [" & FORMAT ( _lo, "+0.00;-0.00;0.00" ) & "%, " & FORMAT ( _hi, "+0.00;-0.00;0.00" ) & "%] | p=" & FORMAT ( _p, "0.0000" ) & " | no clearly detectable additional change"
+		lineageTag: 029c6df3-4bd0-4f36-867c-fdd38c016835
+
+	measure 'Headline Speed Subtitle' =
+			VAR _lo = CALCULATE ( MAX ( estimates[ci_low] ), estimates[outcome] = "Speed", estimates[is_headline] = TRUE () )
+			VAR _hi = CALCULATE ( MAX ( estimates[ci_high] ), estimates[outcome] = "Speed", estimates[is_headline] = TRUE () )
+			RETURN "95% CI [" & FORMAT ( _lo, "+0.00;-0.00;0.00" ) & "%, " & FORMAT ( _hi, "+0.00;-0.00;0.00" ) & "%] | rose relative to control; fades over 2025 (exploratory)"
+		lineageTag: 866aa81c-39ff-4f66-8f7e-877f562a9dc2
+
+	measure 'Headline Driver Pay Subtitle' =
+			VAR _lo = CALCULATE ( MAX ( estimates[ci_low] ), estimates[outcome] = "Driver Pay per Trip Hour", estimates[is_headline] = TRUE () )
+			VAR _hi = CALCULATE ( MAX ( estimates[ci_high] ), estimates[outcome] = "Driver Pay per Trip Hour", estimates[is_headline] = TRUE () )
+			RETURN "95% CI [" & FORMAT ( _lo, "+0.00;-0.00;0.00" ) & "%, " & FORMAT ( _hi, "+0.00;-0.00;0.00" ) & "%] | sensitive to baseline; excludes waiting time"
+		lineageTag: 547d750a-3b9b-4486-a9bc-f3f67c0f3ffb
+
+	measure 'Headline Tip Rate Subtitle' =
+			VAR _lo = CALCULATE ( MAX ( estimates[ci_low] ), estimates[outcome] = "Tip Rate", estimates[is_headline] = TRUE () )
+			VAR _hi = CALCULATE ( MAX ( estimates[ci_high] ), estimates[outcome] = "Tip Rate", estimates[is_headline] = TRUE () )
+			VAR _p = CALCULATE ( MAX ( estimates[p_value] ), estimates[outcome] = "Tip Rate", estimates[is_headline] = TRUE () )
+			RETURN "95% CI [" & FORMAT ( _lo, "+0.0000;-0.0000;0.0000" ) & ", " & FORMAT ( _hi, "+0.0000;-0.0000;0.0000" ) & "] pp | p=" & FORMAT ( _p, "0.0000" ) & " | no detectable change"
+		lineageTag: 3820cc01-1549-46d4-bcb7-53104a198a46
+
+	measure 'P1-Placebo (%)' = CALCULATE ( MAX ( estimates[estimate] ), estimates[weighting] = "unweighted", estimates[spec] IN { "P1-placebo", "O1 P1-placebo", "O2 P1-placebo" } )
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 5bb14170-27eb-4b06-8289-284aba35b26d
+
+	measure 'P1-Real (%)' = CALCULATE ( MAX ( estimates[estimate] ), estimates[weighting] = "unweighted", estimates[spec] IN { "P1-real", "O1 P1-real", "O2 P1-real" } )
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 1314c6f6-3c70-4d38-b561-e980aea08814
+
+	measure 'P2 Drift-Adjusted (%)' = CALCULATE ( MAX ( estimates[estimate] ), estimates[weighting] = "unweighted", estimates[spec] IN { "P2 (stacked)", "O1 P2 (headline)", "O2 P2 (headline)" } )
+		formatString: +0.00;-0.00;0.00
+		lineageTag: a5362ae0-e8c2-48f0-aba1-20daee667248
+
+	column outcome
+		dataType: string
+		isNullable: false
+		lineageTag: e2e54c90-588e-4cbc-b822-903100cb1074
+		summarizeBy: none
+		sourceColumn: outcome
+
+	column spec
+		dataType: string
+		isNullable: false
+		lineageTag: 565c02d3-9e7a-49d7-82e5-63af67abeed3
+		summarizeBy: none
+		sourceColumn: spec
+
+	column source_doc
+		dataType: string
+		isNullable: false
+		lineageTag: 173d87c2-509c-4d63-9e4f-55d32385f6b7
+		summarizeBy: none
+		sourceColumn: source_doc
+
+	column is_headline
+		dataType: boolean
+		isNullable: false
+		lineageTag: 2334be41-8481-435d-86bc-63b06feb0838
+		summarizeBy: none
+		sourceColumn: is_headline
+
+	column weighting
+		dataType: string
+		isNullable: false
+		lineageTag: e7fd5b84-89bf-4f70-91f0-59d36af524bb
+		summarizeBy: none
+		sourceColumn: weighting
+
+	column estimate
+		dataType: double
+		isNullable: false
+		formatString: 0.0000
+		lineageTag: 09084ba7-72c3-47d9-b21c-8186c89d5fee
+		summarizeBy: none
+		sourceColumn: estimate
+
+	column ci_low
+		dataType: double
+		isNullable: false
+		formatString: 0.0000
+		lineageTag: bed2b265-a490-40b2-b40d-bedeb7262f47
+		summarizeBy: none
+		sourceColumn: ci_low
+
+	column ci_high
+		dataType: double
+		isNullable: false
+		formatString: 0.0000
+		lineageTag: 43762518-57ea-4db3-b2fc-789b58d0cf90
+		summarizeBy: none
+		sourceColumn: ci_high
+
+	column unit
+		dataType: string
+		isNullable: false
+		lineageTag: 9aba566c-9b95-45ee-b918-66a6240563d3
+		summarizeBy: none
+		sourceColumn: unit
+
+	column beta_log
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 6403d1a6-8da4-40fd-8922-4c45dc671b4f
+		summarizeBy: none
+		sourceColumn: beta_log
+
+	column beta_ci_low
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 2bfc54b4-07e3-405c-a1b1-8cb1213563b8
+		summarizeBy: none
+		sourceColumn: beta_ci_low
+
+	column beta_ci_high
+		dataType: double
+		formatString: 0.000000
+		lineageTag: eaca5c55-c05f-4572-9fbd-e40bba369e0b
+		summarizeBy: none
+		sourceColumn: beta_ci_high
+
+	column se
+		dataType: double
+		isNullable: false
+		formatString: 0.000000
+		lineageTag: 81f836d9-a7bf-4ad0-9a9e-a34c7fca8dde
+		summarizeBy: none
+		sourceColumn: se
+
+	column p_value
+		dataType: double
+		isNullable: false
+		formatString: 0.000E+00
+		lineageTag: 7915a5de-d5c4-45b3-a4b5-94788309c46b
+		summarizeBy: none
+		sourceColumn: p_value
+
+	column n_obs
+		dataType: int64
+		isNullable: false
+		formatString: #,##0
+		lineageTag: a8173d0f-f71f-45e4-b894-370e01cb5dc2
+		summarizeBy: none
+		sourceColumn: n_obs
+
+	column evidence_note
+		dataType: string
+		isNullable: false
+		lineageTag: 417a2169-163e-4d71-b5dd-6623e29fd70b
+		summarizeBy: none
+		sourceColumn: evidence_note
+
+	partition estimates = m
+		mode: import
+		source =
+				let
+				    FolderPath = Text.TrimEnd(CsvFolderPath, "\"),
+				    Source = Csv.Document(File.Contents(FolderPath & "\estimates.csv"), [Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders, {
+				        {"outcome", type text},
+				        {"spec", type text},
+				        {"source_doc", type text},
+				        {"is_headline", type logical},
+				        {"weighting", type text},
+				        {"estimate", type number},
+				        {"ci_low", type number},
+				        {"ci_high", type number},
+				        {"unit", type text},
+				        {"beta_log", type number},
+				        {"beta_ci_low", type number},
+				        {"beta_ci_high", type number},
+				        {"se", type number},
+				        {"p_value", type number},
+				        {"n_obs", Int64.Type},
+				        {"evidence_note", type text}
+				    }, "en-US")
+				in
+				    Typed
+

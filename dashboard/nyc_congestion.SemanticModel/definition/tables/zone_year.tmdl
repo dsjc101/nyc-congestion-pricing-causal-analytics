@@ -1,0 +1,135 @@
+/// Annual HVFHV (Uber/Lyft) mobility sums by pickup zone and DiD sample membership (2023-2025).
+table zone_year
+	lineageTag: 017d493e-ffe6-4aed-915b-6a8158b37311
+
+	measure 'Zone HVFHV Trips' = SUM ( zone_year[trips_main] )
+		formatString: #,##0
+		lineageTag: 820180ca-9642-4390-9077-6bae23a23356
+
+	measure 'Zone DiD HVFHV Trips' = CALCULATE ( SUM ( zone_year[trips_main] ), zone_year[in_did_sample] = TRUE () )
+		formatString: #,##0
+		lineageTag: a4c7e84c-fc11-4acd-8007-1dc9d88869d1
+
+	measure 'Zone Avg Speed (mph)' = DIVIDE ( SUM ( zone_year[miles] ), DIVIDE ( SUM ( zone_year[seconds] ), 3600 ) )
+		formatString: 0.00
+		lineageTag: e88bed52-2be1-4941-96da-c2d515b5078d
+
+	measure 'Zone Pay per Trip Hour ($/hr)' = DIVIDE ( SUM ( zone_year[driver_pay] ), DIVIDE ( SUM ( zone_year[seconds] ), 3600 ) )
+		formatString: $#,##0.00
+		lineageTag: ee8020ef-30e2-44a5-9085-e00ca640e32a
+
+	measure 'Zone Tip Rate (%)' = DIVIDE ( SUM ( zone_year[tips] ), SUM ( zone_year[base_fare] ) )
+		formatString: 0.00%
+		lineageTag: 1befa068-de80-4de9-8b28-3bc704b7c131
+
+	column zone_id
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: d7bfd7a5-b944-468a-8f1c-c3e173645ed6
+		summarizeBy: none
+		sourceColumn: zone_id
+
+	column year
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: b7690af9-93e5-4668-993a-78a328cdb708
+		summarizeBy: none
+		sourceColumn: year
+
+	column in_did_sample
+		dataType: boolean
+		isNullable: false
+		lineageTag: 99d298f1-38dd-475b-b126-b7e0c70d9d16
+		summarizeBy: none
+		sourceColumn: in_did_sample
+
+	column trips_main
+		dataType: int64
+		isNullable: false
+		formatString: #,##0
+		lineageTag: 2fb2ae81-e20d-4ce3-b00a-63e5350d7797
+		summarizeBy: sum
+		sourceColumn: trips_main
+
+	column money_trips
+		dataType: int64
+		isNullable: false
+		formatString: #,##0
+		lineageTag: 7b7f7628-5267-4c3d-b420-afaa971921cf
+		summarizeBy: sum
+		sourceColumn: money_trips
+
+	column miles
+		dataType: double
+		isNullable: false
+		formatString: #,##0.00
+		lineageTag: 4c071b36-f662-4f79-a729-e0826a0d2e14
+		summarizeBy: sum
+		sourceColumn: miles
+
+	column seconds
+		dataType: int64
+		isNullable: false
+		formatString: #,##0
+		lineageTag: bac1f32e-7906-4b44-9354-0cd1ebaa0859
+		summarizeBy: sum
+		sourceColumn: seconds
+
+	column driver_pay
+		dataType: double
+		isNullable: false
+		formatString: $#,##0.00
+		lineageTag: 0df3db94-017f-48f2-847f-d4a1eb086bf0
+		summarizeBy: sum
+		sourceColumn: driver_pay
+
+	column tips
+		dataType: double
+		isNullable: false
+		formatString: $#,##0.00
+		lineageTag: 425567d9-bd6e-4600-a601-ebec44d86dbc
+		summarizeBy: sum
+		sourceColumn: tips
+
+	column base_fare
+		dataType: double
+		isNullable: false
+		formatString: $#,##0.00
+		lineageTag: 91d03120-9c7e-46bb-bcec-61f67fee85b4
+		summarizeBy: sum
+		sourceColumn: base_fare
+
+	column YearDate
+		dataType: dateTime
+		isHidden
+		isNullable: false
+		formatString: yyyy-mm-dd
+		lineageTag: c91f1baf-f39e-4ed4-973c-ed9eac6fc262
+		summarizeBy: none
+		sourceColumn: YearDate
+
+	partition zone_year = m
+		mode: import
+		source =
+				let
+				    FolderPath = Text.TrimEnd(CsvFolderPath, "\"),
+				    Source = Csv.Document(File.Contents(FolderPath & "\zone_year.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders, {
+				        {"zone_id", Int64.Type},
+				        {"year", Int64.Type},
+				        {"in_did_sample", type logical},
+				        {"trips_main", Int64.Type},
+				        {"money_trips", Int64.Type},
+				        {"miles", type number},
+				        {"seconds", Int64.Type},
+				        {"driver_pay", type number},
+				        {"tips", type number},
+				        {"base_fare", type number}
+				    }, "en-US"),
+				    AddedDate = Table.AddColumn(Typed, "YearDate", each #date([year], 1, 1), type date)
+				in
+				    AddedDate
+

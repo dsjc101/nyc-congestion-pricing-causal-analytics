@@ -1,0 +1,12 @@
+relationship monthly_to_Date
+	fromColumn: monthly.MonthDate
+	toColumn: Date.Date
+
+relationship zone_year_to_Date
+	fromColumn: zone_year.YearDate
+	toColumn: Date.Date
+
+relationship zone_year_to_zones
+	fromColumn: zone_year.zone_id
+	toColumn: zones.zone_id
+

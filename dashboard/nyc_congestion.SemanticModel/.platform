@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "nyc_congestion"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "89aeefa8-62fc-412a-8d8d-044e6ad56999"
+  }
+}

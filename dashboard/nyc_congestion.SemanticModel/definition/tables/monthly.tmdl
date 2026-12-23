@@ -1,0 +1,294 @@
+/// Monthly mobility sums by service, pickup zone group, and DiD sample membership. 2023 Yellow and Green were never loaded.
+table monthly
+	lineageTag: 6dce0f0b-9e5a-47d5-b9a0-8f5e2ec09285
+
+	measure 'Total Trips' = SUM ( monthly[trips_main] )
+		formatString: #,##0
+		displayFolder: Base Sums
+		lineageTag: 89d2066f-851b-4228-b348-daa8de5580d0
+
+	measure 'Total Money Trips' = SUM ( monthly[money_trips] )
+		formatString: #,##0
+		displayFolder: Base Sums
+		lineageTag: d998bf33-e999-4aeb-bb3e-51817a260af9
+
+	measure 'Total Miles' = SUM ( monthly[miles] )
+		formatString: #,##0.0
+		displayFolder: Base Sums
+		lineageTag: 2bfbb256-42ef-47f7-8a51-f5125cd6d19e
+
+	measure 'Total Seconds' = SUM ( monthly[seconds] )
+		formatString: #,##0
+		displayFolder: Base Sums
+		lineageTag: 23a583b6-528e-42e0-9e31-0b1c14d7ddac
+
+	measure 'Total Driver Pay' = SUM ( monthly[driver_pay] )
+		formatString: $#,##0
+		displayFolder: Base Sums
+		lineageTag: 0a951bb2-5494-45ff-a996-e252fc4bcfe6
+
+	measure 'Total Tips' = SUM ( monthly[tips] )
+		formatString: $#,##0
+		displayFolder: Base Sums
+		lineageTag: f159a6a1-11ac-4c50-91cd-08944292c309
+
+	measure 'Total Base Fare' = SUM ( monthly[base_fare] )
+		formatString: $#,##0
+		displayFolder: Base Sums
+		lineageTag: 2b02a028-e110-4345-a74f-988bf747dc6b
+
+	measure 'DiD Trips' = CALCULATE ( [Total Trips], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE () )
+		formatString: #,##0
+		displayFolder: HVFHV DiD Sample
+		lineageTag: 2fcddc9e-dfcd-4d25-b8c4-3197f6ce8963
+
+	measure 'DiD Treated Trips' = CALCULATE ( [DiD Trips], monthly[pu_group] = "treated" )
+		formatString: #,##0
+		displayFolder: HVFHV DiD Sample
+		lineageTag: 2c2b6f02-e438-481b-8f21-c658cea949c7
+
+	measure 'DiD Control Trips' = CALCULATE ( [DiD Trips], monthly[pu_group] = "control" )
+		formatString: #,##0
+		displayFolder: HVFHV DiD Sample
+		lineageTag: 6ccdd2d1-bc49-4d6f-8e05-986f55d01b1c
+
+	/// Measured only on Uber/Lyft (fhvhv) trips picked up in DiD sample zones.
+	measure 'DiD Avg Speed (mph)' =
+			VAR _miles = CALCULATE ( [Total Miles], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE () )
+			VAR _hours = DIVIDE ( CALCULATE ( [Total Seconds], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE () ), 3600 )
+			RETURN DIVIDE ( _miles, _hours )
+		formatString: 0.00
+		displayFolder: HVFHV DiD Sample
+		lineageTag: 99e8483b-9f8e-485f-9159-a755b1984c60
+
+	measure 'Treated Speed (mph)' =
+			VAR _miles = CALCULATE ( [Total Miles], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE (), monthly[pu_group] = "treated" )
+			VAR _hours = DIVIDE ( CALCULATE ( [Total Seconds], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE (), monthly[pu_group] = "treated" ), 3600 )
+			RETURN DIVIDE ( _miles, _hours )
+		formatString: 0.00
+		displayFolder: HVFHV DiD Sample
+		lineageTag: ec2ed66a-9eef-4e1d-8dfa-4447e967f1a8
+
+	measure 'Control Speed (mph)' =
+			VAR _miles = CALCULATE ( [Total Miles], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE (), monthly[pu_group] = "control" )
+			VAR _hours = DIVIDE ( CALCULATE ( [Total Seconds], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE (), monthly[pu_group] = "control" ), 3600 )
+			RETURN DIVIDE ( _miles, _hours )
+		formatString: 0.00
+		displayFolder: HVFHV DiD Sample
+		lineageTag: a507cd89-e4f5-49a1-a6fb-20d48c766c22
+
+	/// Driver pay per trip hour (excludes waiting time) on HVFHV DiD sample.
+	measure 'DiD Pay per Trip Hour ($/hr)' =
+			VAR _pay = CALCULATE ( [Total Driver Pay], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE () )
+			VAR _hours = DIVIDE ( CALCULATE ( [Total Seconds], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE () ), 3600 )
+			RETURN DIVIDE ( _pay, _hours )
+		formatString: $#,##0.00
+		displayFolder: HVFHV DiD Sample
+		lineageTag: 6afd810f-4f81-4fbf-9923-8c71cf4611c2
+
+	measure 'Treated Pay per Trip Hour ($/hr)' =
+			VAR _pay = CALCULATE ( [Total Driver Pay], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE (), monthly[pu_group] = "treated" )
+			VAR _hours = DIVIDE ( CALCULATE ( [Total Seconds], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE (), monthly[pu_group] = "treated" ), 3600 )
+			RETURN DIVIDE ( _pay, _hours )
+		formatString: $#,##0.00
+		displayFolder: HVFHV DiD Sample
+		lineageTag: ec9a6014-dda9-402b-a2fb-979a4ede2a48
+
+	measure 'Control Pay per Trip Hour ($/hr)' =
+			VAR _pay = CALCULATE ( [Total Driver Pay], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE (), monthly[pu_group] = "control" )
+			VAR _hours = DIVIDE ( CALCULATE ( [Total Seconds], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE (), monthly[pu_group] = "control" ), 3600 )
+			RETURN DIVIDE ( _pay, _hours )
+		formatString: $#,##0.00
+		displayFolder: HVFHV DiD Sample
+		lineageTag: 3842af47-f755-4bc3-869a-eed751c83980
+
+	measure 'DiD Tip Rate (%)' =
+			VAR _tips = CALCULATE ( [Total Tips], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE () )
+			VAR _fare = CALCULATE ( [Total Base Fare], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE () )
+			RETURN DIVIDE ( _tips, _fare )
+		formatString: 0.00%
+		displayFolder: HVFHV DiD Sample
+		lineageTag: cbc12782-0afd-444a-bf1c-e9d75c3a68e3
+
+	measure 'Treated Tip Rate (%)' =
+			VAR _tips = CALCULATE ( [Total Tips], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE (), monthly[pu_group] = "treated" )
+			VAR _fare = CALCULATE ( [Total Base Fare], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE (), monthly[pu_group] = "treated" )
+			RETURN DIVIDE ( _tips, _fare )
+		formatString: 0.00%
+		displayFolder: HVFHV DiD Sample
+		lineageTag: b284f294-a369-424d-b608-8217a1040c51
+
+	measure 'Control Tip Rate (%)' =
+			VAR _tips = CALCULATE ( [Total Tips], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE (), monthly[pu_group] = "control" )
+			VAR _fare = CALCULATE ( [Total Base Fare], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE (), monthly[pu_group] = "control" )
+			RETURN DIVIDE ( _tips, _fare )
+		formatString: 0.00%
+		displayFolder: HVFHV DiD Sample
+		lineageTag: 5dab3e51-4a18-476f-b778-795d8cd7e94d
+
+	/// Blank in 2023 because 2023 Yellow was never loaded.
+	measure 'Yellow Trips' = CALCULATE ( [Total Trips], monthly[service] = "yellow" )
+		formatString: #,##0
+		displayFolder: Descriptive Service Mix
+		lineageTag: 8c75d9e7-1b20-447a-ace7-a2db47690076
+
+	measure 'HVFHV Trips' = CALCULATE ( [Total Trips], monthly[service] = "fhvhv" )
+		formatString: #,##0
+		displayFolder: Descriptive Service Mix
+		lineageTag: f6b276ce-7969-4a90-b7c4-0115d5803ec9
+
+	/// Blank in 2023 because 2023 Green was never loaded.
+	measure 'Green Trips' = CALCULATE ( [Total Trips], monthly[service] = "green" )
+		formatString: #,##0
+		displayFolder: Descriptive Service Mix
+		lineageTag: 573a2454-a4d0-4bf2-82a9-7dd91b798d35
+
+	measure 'Yellow + HVFHV Trips (2024-2025)' =
+			SUMX (
+			    VALUES ( 'Date'[Year] ),
+			    IF ( ISBLANK ( [Yellow Trips] ), BLANK (), [Yellow Trips] + [HVFHV Trips] )
+			)
+		formatString: #,##0
+		displayFolder: Descriptive Service Mix
+		lineageTag: c68e1ad3-d54f-44cf-af05-dd39866569fc
+
+	/// Descriptive only. Blank in 2023 because 2023 Yellow was never loaded.
+	measure 'Yellow Share (%)' = DIVIDE ( [Yellow Trips], [Yellow + HVFHV Trips (2024-2025)] )
+		formatString: 0.0%
+		displayFolder: Descriptive Service Mix
+		lineageTag: 519710d6-6cf7-467c-802a-1a3a0445940f
+
+	/// Descriptive only. Blank in 2023 because 2023 Yellow was never loaded.
+	measure 'Uber/Lyft Share (%)' =
+			VAR _denom = [Yellow + HVFHV Trips (2024-2025)]
+			VAR _num = SUMX ( VALUES ( 'Date'[Year] ), IF ( ISBLANK ( [Yellow Trips] ), BLANK (), [HVFHV Trips] ) )
+			RETURN DIVIDE ( _num, _denom )
+		formatString: 0.0%
+		displayFolder: Descriptive Service Mix
+		lineageTag: 98823712-7101-46eb-8509-5a5087cedad3
+
+	column year
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: 2a204084-94e1-493e-8e0b-c68be85f7060
+		summarizeBy: none
+		sourceColumn: year
+
+	column month
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: 8fda92a3-f779-49eb-af1f-120ec7bc0271
+		summarizeBy: none
+		sourceColumn: month
+
+	column service
+		dataType: string
+		isNullable: false
+		lineageTag: 00def3d5-2594-4324-95b1-2bf688691915
+		summarizeBy: none
+		sourceColumn: service
+
+	column pu_group
+		dataType: string
+		isNullable: false
+		lineageTag: 98ba8316-233e-4cbf-b9f8-f74af18dde7f
+		summarizeBy: none
+		sourceColumn: pu_group
+
+	column in_did_sample
+		dataType: boolean
+		isNullable: false
+		lineageTag: 546e97d2-3845-4370-9b48-41cd1ab73067
+		summarizeBy: none
+		sourceColumn: in_did_sample
+
+	column trips_main
+		dataType: int64
+		isNullable: false
+		formatString: #,##0
+		lineageTag: c4f67595-4b0e-44b3-b13e-e545fc90cbe6
+		summarizeBy: sum
+		sourceColumn: trips_main
+
+	column money_trips
+		dataType: int64
+		isNullable: false
+		formatString: #,##0
+		lineageTag: 927f8627-7591-4c43-b8ab-71fbc22da381
+		summarizeBy: sum
+		sourceColumn: money_trips
+
+	column miles
+		dataType: double
+		isNullable: false
+		formatString: #,##0.00
+		lineageTag: c2c011f6-45ec-494f-9e62-0040315e2523
+		summarizeBy: sum
+		sourceColumn: miles
+
+	column seconds
+		dataType: int64
+		formatString: #,##0
+		lineageTag: de41a786-96c4-4d17-8e6c-4e2dfe08e6f4
+		summarizeBy: sum
+		sourceColumn: seconds
+
+	column driver_pay
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: 241ec856-f6be-4903-9eb1-a296a8e830e5
+		summarizeBy: sum
+		sourceColumn: driver_pay
+
+	column tips
+		dataType: double
+		isNullable: false
+		formatString: $#,##0.00
+		lineageTag: 63ebef64-354d-4d10-8919-38254965f88e
+		summarizeBy: sum
+		sourceColumn: tips
+
+	column base_fare
+		dataType: double
+		isNullable: false
+		formatString: $#,##0.00
+		lineageTag: 988572e3-fe02-472b-b1aa-d55ab46d2145
+		summarizeBy: sum
+		sourceColumn: base_fare
+
+	column MonthDate
+		dataType: dateTime
+		isHidden
+		isNullable: false
+		formatString: yyyy-mm-dd
+		lineageTag: e9faf810-c399-4eba-994b-7e9d13ac851d
+		summarizeBy: none
+		sourceColumn: MonthDate
+
+	partition monthly = m
+		mode: import
+		source =
+				let
+				    FolderPath = Text.TrimEnd(CsvFolderPath, "\"),
+				    Source = Csv.Document(File.Contents(FolderPath & "\monthly.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders, {
+				        {"year", Int64.Type},
+				        {"month", Int64.Type},
+				        {"service", type text},
+				        {"pu_group", type text},
+				        {"in_did_sample", type logical},
+				        {"trips_main", Int64.Type},
+				        {"money_trips", Int64.Type},
+				        {"miles", type number},
+				        {"seconds", Int64.Type},
+				        {"driver_pay", type number},
+				        {"tips", type number},
+				        {"base_fare", type number}
+				    }, "en-US"),
+				    AddedDate = Table.AddColumn(Typed, "MonthDate", each #date([year], [month], 1), type date)
+				in
+				    AddedDate
+

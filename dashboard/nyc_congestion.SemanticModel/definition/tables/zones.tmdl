@@ -1,0 +1,55 @@
+/// Approved NYC TLC taxi zone lookup (265 zones) with zone_group classification.
+table zones
+	lineageTag: 4939cd06-32fa-46ba-8b09-cda6ee206479
+
+	measure 'Zone Count' = COUNTROWS ( zones )
+		formatString: #,##0
+		lineageTag: 01d1630c-76b1-4e49-b22c-2b7989c0c802
+
+	column zone_id
+		dataType: int64
+		isKey
+		isNullable: false
+		formatString: 0
+		lineageTag: bda8f813-0018-49a3-8ce9-aa72abd6dce1
+		summarizeBy: none
+		sourceColumn: zone_id
+
+	column zone_name
+		dataType: string
+		isNullable: false
+		lineageTag: d4f96255-fc18-44a5-a25b-1d815d89ef2e
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: zone_name
+
+	column borough
+		dataType: string
+		isNullable: false
+		lineageTag: 1ca19488-b36a-497d-aeca-e422e1c1ed38
+		summarizeBy: none
+		sourceColumn: borough
+
+	column zone_group
+		dataType: string
+		isNullable: false
+		lineageTag: f9f6ad66-6582-44f3-8e2a-9cfe53bd6781
+		summarizeBy: none
+		sourceColumn: zone_group
+
+	partition zones = m
+		mode: import
+		source =
+				let
+				    FolderPath = Text.TrimEnd(CsvFolderPath, "\"),
+				    Source = Csv.Document(File.Contents(FolderPath & "\zones.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders, {
+				        {"zone_id", Int64.Type},
+				        {"zone_name", type text},
+				        {"borough", type text},
+				        {"zone_group", type text}
+				    }, "en-US")
+				in
+				    Typed
+
