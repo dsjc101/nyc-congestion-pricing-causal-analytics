@@ -7,6 +7,7 @@ with raw as (
 
 select
     cast('fhvhv' as varchar) as service,
+    cast(null as integer) as vendor_id,
     cast(
         case hvfhs_license_num
             when 'HV0002' then 'Juno'

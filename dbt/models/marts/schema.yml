@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: int_yellow_twins
+    description: "One-to-one matched negative and positive Yellow fare twin pairs."
+    columns:
+      - name: vendor_id
+        data_tests:
+          - not_null
+      - name: pickup_at
+        data_tests:
+          - not_null
+      - name: pu_zone_id
+        data_tests:
+          - not_null
+      - name: do_zone_id
+        data_tests:
+          - not_null
+
+  - name: mart_zone_hour
+    description: "Zone-hour mart across Yellow, Green, and HVFHV trips (2024-01 to 2025-12)."
+    columns:
+      - name: service
+        data_tests:
+          - not_null
+      - name: pickup_date
+        data_tests:
+          - not_null
+      - name: pickup_hour
+        data_tests:
+          - not_null
+      - name: pu_zone_id
+        data_tests:
+          - not_null
+      - name: pu_group
+        data_tests:
+          - not_null
+      - name: do_group
+        data_tests:
+          - not_null
+      - name: trips_main
+        data_tests:
+          - not_null
+      - name: trips_strict
+        data_tests:
+          - not_null
+      - name: money_trips
+        data_tests:
+          - not_null

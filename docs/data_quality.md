@@ -103,3 +103,20 @@ Rules:
 | `2025-10` | 21,308,701 | 0 | 0 | 0 | 21,308,701 | 63 | 134 | 1,765 |
 | `2025-11` | 20,818,240 | 0 | 0 | 0 | 20,818,240 | 72 | 118 | 1,940 |
 | `2025-12` | 22,108,438 | 0 | 0 | 0 | 22,108,438 | 41 | 119 | 3,020 |
+
+## Mart Counting Rules (`mart_zone_hour` & `int_yellow_twins`)
+
+- **`int_yellow_twins`:** One-to-one pairing of Yellow negative `base_fare` rows (`< 0`) with positive rows (`> 0`) sharing identical `vendor_id`, `pickup_at`, `dropoff_at`, `pu_zone_id`, `do_zone_id`, and `ABS(base_fare)`. One negative row cancels at most one positive row.
+- **`trips_main`:** All staged rows except Yellow negative rows matched to a twin (`sum(trips_main) + removed negative twins = staged rows`).
+- **`trips_strict`:** Excludes all `base_fare < 0` rows, all matched positive twins, and all `flag_bad_duration` rows (`<= 0` or `> 6` hours).
+- **Money rows (`money_trips`, `sum_base_fare`, `sum_tips`, `sum_driver_pay`, `sum_trip_seconds`, `sum_trip_miles`):** `base_fare >= 0`, not a matched twin (neither negative nor positive), `NOT flag_bad_duration`, and `NOT flag_bad_distance` (`< 0` or `> 200` miles).
+- **Card measures (`card_trips`, `card_fare`, `card_tips`):** Money rows for `yellow` and `green` only where `payment_type = 1` (Credit card).
+- **`fee_trips`:** Rows in `trips_main` with `cbd_fee > 0` for `pickup_date >= 2025-01-01`; `NULL` before 2025.
+
+## Mart Reconciliation by Service
+
+| Service | Staged Kept Rows | Removed Negative Twins | `trips_main` | `trips_strict` | `money_trips` | `fee_trips` (2025) |
+|---|---:|---:|---:|---:|---:|---:|
+| `yellow` | 89,891,688 | 1,248,639 | 88,643,049 | 84,467,349 | 84,464,534 | 34,904,980 |
+| `green` | 1,251,181 | 0 | 1,251,181 | 1,239,670 | 1,239,244 | 54,454 |
+| `fhvhv` | 483,060,132 | 0 | 483,060,132 | 483,027,377 | 483,025,419 | 82,780,798 |

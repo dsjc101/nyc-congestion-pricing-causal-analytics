@@ -214,6 +214,106 @@ def main() -> None:
             )
         lines.append("")
 
+    mart_exists = con.execute(
+        """
+        SELECT COUNT(*)
+        FROM information_schema.tables
+        WHERE table_schema = 'main'
+          AND table_name IN ('mart_zone_hour', 'int_yellow_twins')
+        """
+    ).fetchone()[0] == 2
+
+    if mart_exists:
+        mart_rows = con.execute(
+            """
+            SELECT
+                service,
+                strftime(pickup_date, '%Y-%m') AS month,
+                SUM(trips_main) AS trips_main,
+                SUM(trips_strict) AS trips_strict,
+                SUM(money_trips) AS money_trips,
+                SUM(fee_trips) AS fee_trips
+            FROM mart_zone_hour
+            GROUP BY 1, 2
+            """
+        ).fetchall()
+        twin_rows = con.execute(
+            """
+            SELECT
+                neg_file_month AS month,
+                COUNT(*) AS removed_neg_twins
+            FROM int_yellow_twins
+            GROUP BY 1
+            """
+        ).fetchall()
+
+        mart_by_key = {
+            (svc, m): {
+                "trips_main": int(tm),
+                "trips_strict": int(ts),
+                "money_trips": int(mt),
+                "fee_trips": int(ft) if ft is not None else None,
+            }
+            for svc, m, tm, ts, mt, ft in mart_rows
+        }
+        twins_by_month = {m: int(cnt) for m, cnt in twin_rows}
+
+        for r in records:
+            key = (str(r["service"]), str(r["month"]))
+            if key not in mart_by_key:
+                print(f"ERROR: Missing {key} in mart_zone_hour", file=sys.stderr)
+                sys.exit(1)
+            mdata = mart_by_key[key]
+            neg_twins = twins_by_month.get(str(r["month"]), 0) if r["service"] == "yellow" else 0
+            if mdata["trips_main"] + neg_twins != int(r["kept"]):
+                print(
+                    f"ERROR: Mart reconciliation failed for {key}: "
+                    f"trips_main({mdata['trips_main']}) + neg_twins({neg_twins}) != kept({r['kept']})",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+            r["trips_main"] = mdata["trips_main"]
+            r["neg_twins"] = neg_twins
+            r["trips_strict"] = mdata["trips_strict"]
+            r["money_trips"] = mdata["money_trips"]
+            r["fee_trips"] = mdata["fee_trips"]
+
+        lines.extend(
+            [
+                "## Mart Counting Rules (`mart_zone_hour` & `int_yellow_twins`)",
+                "",
+                "- **`int_yellow_twins`:** One-to-one pairing of Yellow negative `base_fare` rows (`< 0`) with positive rows (`> 0`) sharing identical `vendor_id`, `pickup_at`, `dropoff_at`, `pu_zone_id`, `do_zone_id`, and `ABS(base_fare)`. One negative row cancels at most one positive row.",
+                "- **`trips_main`:** All staged rows except Yellow negative rows matched to a twin (`sum(trips_main) + removed negative twins = staged rows`).",
+                "- **`trips_strict`:** Excludes all `base_fare < 0` rows, all matched positive twins, and all `flag_bad_duration` rows (`<= 0` or `> 6` hours).",
+                "- **Money rows (`money_trips`, `sum_base_fare`, `sum_tips`, `sum_driver_pay`, `sum_trip_seconds`, `sum_trip_miles`):** `base_fare >= 0`, not a matched twin (neither negative nor positive), `NOT flag_bad_duration`, and `NOT flag_bad_distance` (`< 0` or `> 200` miles).",
+                "- **Card measures (`card_trips`, `card_fare`, `card_tips`):** Money rows for `yellow` and `green` only where `payment_type = 1` (Credit card).",
+                "- **`fee_trips`:** Rows in `trips_main` with `cbd_fee > 0` for `pickup_date >= 2025-01-01`; `NULL` before 2025.",
+                "",
+                "## Mart Reconciliation by Service",
+                "",
+                "| Service | Staged Kept Rows | Removed Negative Twins | `trips_main` | `trips_strict` | `money_trips` | `fee_trips` (2025) |",
+                "|---|---:|---:|---:|---:|---:|---:|",
+            ]
+        )
+
+        print("=== MART RECONCILIATION SUMMARY ===")
+        for service in SERVICE_PICKUP_COLS:
+            svc_recs = [r for r in records if r["service"] == service]
+            s_kept = sum(int(r["kept"]) for r in svc_recs)
+            s_twins = sum(int(r["neg_twins"]) for r in svc_recs)
+            s_main = sum(int(r["trips_main"]) for r in svc_recs)
+            s_strict = sum(int(r["trips_strict"]) for r in svc_recs)
+            s_money = sum(int(r["money_trips"]) for r in svc_recs)
+            s_fee = sum(int(r["fee_trips"]) for r in svc_recs if r["fee_trips"] is not None)
+            lines.append(
+                f"| `{service}` | {s_kept:,} | {s_twins:,} | {s_main:,} | {s_strict:,} | {s_money:,} | {s_fee:,} |"
+            )
+            print(
+                f"{service}: kept={s_kept:,}, neg_twins={s_twins:,}, trips_main={s_main:,}, "
+                f"trips_strict={s_strict:,}, money_trips={s_money:,}, fee_trips={s_fee:,}"
+            )
+        lines.append("")
+
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text("\n".join(lines), encoding="utf-8")
     print(f"Reconciliation passed for all {len(records)} file(s). Wrote {REPORT_PATH.as_posix()}")

@@ -18,3 +18,7 @@ models:
   nyc_congestion_pricing:
     staging:
       +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table

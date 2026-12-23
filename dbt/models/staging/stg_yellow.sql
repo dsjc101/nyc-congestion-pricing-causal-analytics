@@ -7,6 +7,7 @@ with raw as (
 
 select
     cast('yellow' as varchar) as service,
+    cast(VendorID as integer) as vendor_id,
     cast(null as varchar) as company,
     cast(file_month as varchar) as file_month,
     cast(tpep_pickup_datetime as timestamp) as pickup_at,
