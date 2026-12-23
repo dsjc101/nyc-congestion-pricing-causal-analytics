@@ -63,3 +63,27 @@ All models are estimated with `linearmodels.panel.PanelOLS` using two-way fixed 
 - Grid completion counts and zero-trip zone-day counts dropped per specification.
 - For every model (and every event-study month in `M2`): point estimate ($\hat{\beta}$), clustered standard error, 95% confidence interval, percent change ($\exp(\hat{\beta}) - 1$), p-value, observations, and zones per group.
 - Explicit pass/fail reporting for the `M2` 2024 joint Wald pre-trend test and the `M3` placebo test.
+
+
+---
+
+## 4. Step 5b Pre-Period Check Addendum (Added after seeing Step 5a results)
+
+Because `M2` (2024 joint Wald pre-trend test) and `M3` (2024 placebo test) failed in Step 5a, HVFHV 2023 data are added solely to evaluate pre-existing treated-vs-control drift using the specifications below:
+
+1. **P1 (Zone-by-Calendar-Month Seasonality DiD):**
+   $$\log(\text{trips\_main}_{z,t}) = \alpha_{z, m(t)} + \gamma_t + \beta (\text{treated}_z \times \text{later\_year}_t) + \varepsilon_{z,t}$$
+   - Fixed effects: `zone × calendar-month` ($\alpha_{z, m(t)}$) and calendar `date` ($\gamma_t$).
+   - Standard errors clustered by `zone_id`.
+   - Sample: same `treated` (`pu_group = 'treated'`, all destinations) and `control` (`pu_group = 'control' AND do_group NOT IN ('treated', 'excluded')`) groups and zero-trip grid handling as `M1`, excluding January 1–4 in every year (`01-01`..`01-04`).
+   - Run twice:
+     - **P1-placebo:** `2023` vs `2024` (`2023-01-05..2023-12-31` and `2024-01-05..2024-12-31`, `later_year = 2024`).
+     - **P1-real:** `2024` vs `2025` (`2024-01-05..2024-12-31` and `2025-01-05..2025-12-31`, `later_year = 2025`).
+
+2. **P2 (Drift-Adjusted Difference `P1-real - P1-placebo`):**
+   - Estimated in a single stacked regression across both two-year pairs (`pair ∈ {placebo_23_24, real_24_25}`), with `(zone × calendar_month × pair)` fixed effects, `(date × pair)` fixed effects, and standard errors clustered at the `zone_id` level (`clusters=zone_id`), yielding $\hat{\beta}_{P2} = \hat{\beta}_{\text{real}} - \hat{\beta}_{\text{placebo}}$ and its zone-clustered standard error. (Assumes any earlier 2023→2024 drift would have continued at the same rate in 2024→2025.)
+
+3. **Fixed Decision Rule:**
+   - If $|\hat{\beta}_{\text{placebo}}| < 0.02$: report `P1-real` with a caveat.
+   - If $0.02 \le |\hat{\beta}_{\text{placebo}}| < |\hat{\beta}_{\text{real}}|$: report both `P1-real` and `P2` (drift-adjusted).
+   - If $|\hat{\beta}_{\text{placebo}}| \ge |\hat{\beta}_{\text{real}}|$: state that the effect cannot be identified.
