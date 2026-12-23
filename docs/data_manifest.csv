@@ -1,4 +1,16 @@
 file,url,bytes,rows
+data/raw/fhvhv_tripdata_2023-01.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2023-01.parquet,473816636,18479031
+data/raw/fhvhv_tripdata_2023-02.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2023-02.parquet,458895583,17960971
+data/raw/fhvhv_tripdata_2023-03.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2023-03.parquet,522484870,20413539
+data/raw/fhvhv_tripdata_2023-04.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2023-04.parquet,491826475,19144903
+data/raw/fhvhv_tripdata_2023-05.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2023-05.parquet,513108369,19847676
+data/raw/fhvhv_tripdata_2023-06.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2023-06.parquet,498799838,19366619
+data/raw/fhvhv_tripdata_2023-07.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2023-07.parquet,492310857,19132131
+data/raw/fhvhv_tripdata_2023-08.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2023-08.parquet,450263712,18322150
+data/raw/fhvhv_tripdata_2023-09.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2023-09.parquet,478067839,19851123
+data/raw/fhvhv_tripdata_2023-10.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2023-10.parquet,485826227,20186330
+data/raw/fhvhv_tripdata_2023-11.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2023-11.parquet,464926008,19269250
+data/raw/fhvhv_tripdata_2023-12.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2023-12.parquet,490453634,20516297
 data/raw/fhvhv_tripdata_2024-01.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-01.parquet,472757547,19663930
 data/raw/fhvhv_tripdata_2024-02.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-02.parquet,462475428,19359148
 data/raw/fhvhv_tripdata_2024-03.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-03.parquet,507940560,21280788

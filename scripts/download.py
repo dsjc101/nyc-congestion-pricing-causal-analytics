@@ -14,6 +14,7 @@ import requests
 
 TLC_PAGE_URL = "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page"
 ALL_MONTHS = [f"{year}-{month:02d}" for year in (2024, 2025) for month in range(1, 13)]
+MONTHS_2023 = [f"2023-{month:02d}" for month in range(1, 13)]
 SERVICE_PREFIXES = ("yellow_tripdata_", "green_tripdata_", "fhvhv_tripdata_")
 REFERENCE_FILES = ("taxi_zone_lookup.csv", "taxi_zones.zip")
 
@@ -37,8 +38,17 @@ def parse_args() -> argparse.Namespace:
         metavar="YYYY-MM",
         help="Target month (YYYY-MM). Repeat for multiple months; omit for all 2024-01..2025-12.",
     )
+    parser.add_argument(
+        "--hvfhv-2023",
+        action="store_true",
+        help="Download only the 12 HVFHV 2023 parquet files (2023-01..2023-12).",
+    )
     args = parser.parse_args()
-    if args.months:
+    if args.hvfhv_2023 and args.months:
+        parser.error("Cannot combine --hvfhv-2023 with --month")
+    if args.hvfhv_2023:
+        args.months = list(MONTHS_2023)
+    elif args.months:
         invalid = [m for m in args.months if m not in ALL_MONTHS]
         if invalid:
             parser.error(f"Month(s) must be in 2024-01..2025-12, got: {', '.join(invalid)}")
@@ -64,22 +74,28 @@ def fetch_tlc_links(session: requests.Session) -> list[str]:
     return [u.strip() for u in re.findall(r"""href=['"]([^'"]+)['"]""", resp.text)]
 
 
-def resolve_targets(links: list[str], months: list[str]) -> list[tuple[str, Path]]:
+def resolve_targets(
+    links: list[str],
+    months: list[str],
+    prefixes: tuple[str, ...] = SERVICE_PREFIXES,
+    include_reference: bool = True,
+) -> list[tuple[str, Path]]:
     """Resolve exact download URLs and destination paths from scraped TLC links."""
     targets: list[tuple[str, Path]] = []
 
-    for ref_name in REFERENCE_FILES:
-        hits = sorted(set(u for u in links if u.endswith(f"/{ref_name}")))
-        if len(hits) != 1:
-            print(
-                f"ERROR: Expected 1 link for reference file '{ref_name}', found {len(hits)}: {hits}",
-                file=sys.stderr,
-            )
-            sys.exit(1)
-        targets.append((hits[0], REF_DIR / ref_name))
+    if include_reference:
+        for ref_name in REFERENCE_FILES:
+            hits = sorted(set(u for u in links if u.endswith(f"/{ref_name}")))
+            if len(hits) != 1:
+                print(
+                    f"ERROR: Expected 1 link for reference file '{ref_name}', found {len(hits)}: {hits}",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+            targets.append((hits[0], REF_DIR / ref_name))
 
     for month in months:
-        for prefix in SERVICE_PREFIXES:
+        for prefix in prefixes:
             filename = f"{prefix}{month}.parquet"
             hits = sorted(set(u for u in links if u.endswith(f"/{filename}")))
             if len(hits) != 1:
@@ -196,7 +212,15 @@ def main() -> None:
 
     session = requests.Session()
     links = fetch_tlc_links(session)
-    targets = resolve_targets(links, args.months)
+    if args.hvfhv_2023:
+        targets = resolve_targets(
+            links,
+            args.months,
+            prefixes=("fhvhv_tripdata_",),
+            include_reference=False,
+        )
+    else:
+        targets = resolve_targets(links, args.months)
 
     plan: list[tuple[str, Path, int, bool]] = []
     total_bytes = 0

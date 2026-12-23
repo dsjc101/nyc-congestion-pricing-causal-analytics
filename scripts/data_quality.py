@@ -13,8 +13,15 @@ DB_PATH = Path("data/warehouse/nyc.duckdb")
 MANIFEST_PATH = Path("docs/data_manifest.csv")
 REPORT_PATH = Path("docs/data_quality.md")
 
-ALL_MONTHS = [f"{year}-{month:02d}" for year in (2024, 2025) for month in range(1, 13)]
+MONTHS_2024_2025 = [f"{year}-{month:02d}" for year in (2024, 2025) for month in range(1, 13)]
+MONTHS_2023_2025 = [f"{year}-{month:02d}" for year in (2023, 2024, 2025) for month in range(1, 13)]
 DEV_MONTHS = ["2024-01", "2025-01"]
+
+SERVICE_MONTHS = {
+    "yellow": MONTHS_2024_2025,
+    "green": MONTHS_2024_2025,
+    "fhvhv": MONTHS_2023_2025,
+}
 
 SERVICE_PICKUP_COLS = {
     "yellow": "tpep_pickup_datetime",
@@ -54,7 +61,10 @@ def load_manifest_rows() -> dict[str, int]:
 def main() -> None:
     """Reconcile raw, removed, kept, and quality flag counts per service and month."""
     args = parse_args()
-    months = DEV_MONTHS if args.dev_mode else ALL_MONTHS
+    service_months = {
+        svc: (DEV_MONTHS if args.dev_mode else SERVICE_MONTHS[svc])
+        for svc in SERVICE_PICKUP_COLS
+    }
 
     if not DB_PATH.exists():
         print(f"ERROR: Missing warehouse database {DB_PATH.as_posix()}. Run dbt first.", file=sys.stderr)
@@ -88,7 +98,7 @@ def main() -> None:
         for svc, fm, kept, dur, dist, neg in stg_rows
     }
 
-    expected_keys = {(svc, m) for svc in SERVICE_PICKUP_COLS for m in months}
+    expected_keys = {(svc, m) for svc, ms in service_months.items() for m in ms}
     if set(stg_by_key.keys()) != expected_keys:
         print(
             f"ERROR: stg_trips keys mismatch. Expected {len(expected_keys)} (service, month) pairs, "
@@ -100,7 +110,7 @@ def main() -> None:
 
     records: list[dict[str, object]] = []
     for service, pickup_col in SERVICE_PICKUP_COLS.items():
-        for month in months:
+        for month in service_months[service]:
             raw_file = f"data/raw/{service}_tripdata_{month}.parquet"
             if raw_file not in manifest:
                 print(f"ERROR: {raw_file} missing from {MANIFEST_PATH.as_posix()}", file=sys.stderr)
@@ -160,7 +170,7 @@ def main() -> None:
                 }
             )
 
-    scope_label = "dev_mode (2024-01 and 2025-01)" if args.dev_mode else "full window (2024-01 to 2025-12)"
+    scope_label = "dev_mode (2024-01 and 2025-01)" if args.dev_mode else "full window (2024-01 to 2025-12; HVFHV 2023-01 to 2025-12)"
     lines = [
         "# Staging Data Quality & Reconciliation Report",
         "",

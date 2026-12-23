@@ -169,6 +169,10 @@ select * from yellow_mart
 union all
 select * from green_mart
 union all
+select * from {{ ref('int_fhvhv_zone_hour_2023_h1') }}
+union all
+select * from {{ ref('int_fhvhv_zone_hour_2023_h2') }}
+union all
 select * from {{ ref('int_fhvhv_zone_hour_2024_h1') }}
 union all
 select * from {{ ref('int_fhvhv_zone_hour_2024_h2') }}
