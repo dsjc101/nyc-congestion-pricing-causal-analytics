@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "f2353df14f848feb0810",
   "position": {
-    "x": 862,
+    "x": 844,
     "y": 88,
     "z": 2100,
     "height": 376,
-    "width": 398,
+    "width": 416,
     "tabOrder": 2100
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "zones.zone_group",
-              "nativeQueryRef": "Zone Group"
+              "nativeQueryRef": "Zone Group",
+              "displayName": "Zone Group"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "zones.Zone Count",
-              "nativeQueryRef": "Zones"
+              "nativeQueryRef": "Zones",
+              "displayName": "Zones"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "zone_year.Zone HVFHV Trips",
-              "nativeQueryRef": "All HVFHV Trips"
+              "nativeQueryRef": "All HVFHV",
+              "displayName": "All HVFHV"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "zone_year.Zone DiD HVFHV Trips",
-              "nativeQueryRef": "DiD Sample Trips"
+              "nativeQueryRef": "DiD Sample",
+              "displayName": "DiD Sample"
             }
           ]
         }
@@ -313,7 +317,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Zone Groups & 2023-2025 HVFHV Trips'"
+                  "Value": "'Zone Groups & 2023-2025 HVFHV Trips (M)'"
                 }
               }
             },

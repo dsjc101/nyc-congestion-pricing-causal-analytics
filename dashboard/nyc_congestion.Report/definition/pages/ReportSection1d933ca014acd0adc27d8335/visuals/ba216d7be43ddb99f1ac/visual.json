@@ -5,8 +5,8 @@
     "x": 20,
     "y": 12,
     "z": 1000,
-    "height": 76,
-    "width": 680,
+    "height": 80,
+    "width": 1096,
     "tabOrder": 1000
   },
   "visual": {
@@ -33,10 +33,24 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ratios computed from sums (never averages of ratios). Speed: Uber/Lyft pickups only. Pay: per trip hour, excludes waiting time.",
+                    "value": "Lines are pooled monthly averages (ratio of sums); estimates in the table come from zone-day fixed-effects models and need not match the visual gap.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "11px",
+                      "color": "#334155",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Speed (O1): Uber/Lyft pickups only. Driver pay (O2): per trip hour and excludes waiting time.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11px",
+                      "fontSize": "10px",
                       "color": "#475569"
                     }
                   }
@@ -124,28 +138,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "7D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "7D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "7D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "7D"
                 }
               }
             }

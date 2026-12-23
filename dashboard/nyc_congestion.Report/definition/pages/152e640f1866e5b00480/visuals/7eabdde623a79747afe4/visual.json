@@ -5,7 +5,7 @@
     "x": 20,
     "y": 238,
     "z": 1900,
-    "height": 428,
+    "height": 198,
     "width": 608,
     "tabOrder": 1900
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "estimates.outcome",
-              "nativeQueryRef": "Outcome"
+              "nativeQueryRef": "Outcome",
+              "displayName": "Outcome"
             },
             {
               "field": {
@@ -41,49 +42,53 @@
                 }
               },
               "queryRef": "estimates.spec",
-              "nativeQueryRef": "Spec"
+              "nativeQueryRef": "Spec",
+              "displayName": "Spec"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "estimates"
                     }
                   },
-                  "Property": "estimate"
+                  "Property": "Est."
                 }
               },
-              "queryRef": "estimates.estimate",
-              "nativeQueryRef": "Est."
+              "queryRef": "estimates.Est.",
+              "nativeQueryRef": "Est.",
+              "displayName": "Est."
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "estimates"
                     }
                   },
-                  "Property": "ci_low"
+                  "Property": "CI Low"
                 }
               },
-              "queryRef": "estimates.ci_low",
-              "nativeQueryRef": "CI Low"
+              "queryRef": "estimates.CI Low",
+              "nativeQueryRef": "CI Low",
+              "displayName": "CI Low"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "estimates"
                     }
                   },
-                  "Property": "ci_high"
+                  "Property": "CI High"
                 }
               },
-              "queryRef": "estimates.ci_high",
-              "nativeQueryRef": "CI High"
+              "queryRef": "estimates.CI High",
+              "nativeQueryRef": "CI High",
+              "displayName": "CI High"
             },
             {
               "field": {
@@ -97,21 +102,23 @@
                 }
               },
               "queryRef": "estimates.unit",
-              "nativeQueryRef": "Unit"
+              "nativeQueryRef": "Unit",
+              "displayName": "Unit"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "estimates"
                     }
                   },
-                  "Property": "p_value"
+                  "Property": "p-value"
                 }
               },
-              "queryRef": "estimates.p_value",
-              "nativeQueryRef": "p-value"
+              "queryRef": "estimates.p-value",
+              "nativeQueryRef": "p-value",
+              "displayName": "p-value"
             }
           ]
         }
@@ -218,6 +225,19 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -400,7 +420,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Parsed directly from docs/preperiod_results.md and docs/outcome_results.md'"
+                  "Value": "'Parsed from docs/preperiod_results.md and docs/outcome_results.md'"
                 }
               }
             },

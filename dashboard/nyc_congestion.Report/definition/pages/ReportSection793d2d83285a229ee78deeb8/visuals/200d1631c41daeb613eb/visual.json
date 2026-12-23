@@ -3,9 +3,9 @@
   "name": "200d1631c41daeb613eb",
   "position": {
     "x": 20,
-    "y": 656,
+    "y": 648,
     "z": 2600,
-    "height": 52,
+    "height": 60,
     "width": 1240,
     "tabOrder": 2600
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Data Gap & Scope Note: 2023 Yellow and Green taxi data were never loaded into the warehouse (2023 Yellow/Green cells remain blank, never zero). Yellow vs Uber/Lyft share is descriptive only; Green taxi is excluded from DiD.",
+                    "value": "Data Gap & Scope: 2023 Yellow and Green taxi trips were never loaded (kept blank, never zero). Green taxi is excluded from DiD. HVFHV P2 = -0.67% (p = 0.4141): no clearly detectable additional change.",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10px",
@@ -33,11 +33,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "HVFHV Trips Headline P2 = -0.67% (95% CI [-2.27%, +0.95%], p = 0.4141): no clearly detectable additional change beyond 2023->2024 pre-period drift.",
+                    "value": "Yellow is descriptive only: its 2025 rise, especially in outer boroughs, is largely Flex Fare trips.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10px",
-                      "color": "#475569"
+                      "color": "#334155"
                     }
                   }
                 ],

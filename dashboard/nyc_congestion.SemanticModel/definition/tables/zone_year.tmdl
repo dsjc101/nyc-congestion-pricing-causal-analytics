@@ -3,11 +3,11 @@ table zone_year
 	lineageTag: 017d493e-ffe6-4aed-915b-6a8158b37311
 
 	measure 'Zone HVFHV Trips' = SUM ( zone_year[trips_main] )
-		formatString: #,##0
+		formatString: #,##0,,.00"M"
 		lineageTag: 820180ca-9642-4390-9077-6bae23a23356
 
 	measure 'Zone DiD HVFHV Trips' = CALCULATE ( SUM ( zone_year[trips_main] ), zone_year[in_did_sample] = TRUE () )
-		formatString: #,##0
+		formatString: #,##0,,.00"M"
 		lineageTag: a4c7e84c-fc11-4acd-8007-1dc9d88869d1
 
 	measure 'Zone Avg Speed (mph)' = DIVIDE ( SUM ( zone_year[miles] ), DIVIDE ( SUM ( zone_year[seconds] ), 3600 ) )

@@ -6,7 +6,7 @@
     "y": 12,
     "z": 1000,
     "height": 64,
-    "width": 824,
+    "width": 1240,
     "tabOrder": 1000
   },
   "visual": {
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Pre-registered specifications (Steps 5a-5c), zone classification counts, and warehouse coverage boundaries",
+                    "value": "Pre-specified specifications (Steps 5a-5c), zone classification counts, and warehouse coverage boundaries",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11px",

@@ -45,7 +45,8 @@
                 }
               },
               "queryRef": "estimates.P1-Placebo (%)",
-              "nativeQueryRef": "P1-Placebo (%)"
+              "nativeQueryRef": "2023\u21922024 (no toll)",
+              "displayName": "2023\u21922024 (no toll)"
             },
             {
               "field": {
@@ -59,7 +60,8 @@
                 }
               },
               "queryRef": "estimates.P1-Real (%)",
-              "nativeQueryRef": "P1-Real (%)"
+              "nativeQueryRef": "2024\u21922025 (toll year)",
+              "displayName": "2024\u21922025 (toll year)"
             },
             {
               "field": {
@@ -73,7 +75,8 @@
                 }
               },
               "queryRef": "estimates.P2 Drift-Adjusted (%)",
-              "nativeQueryRef": "P2 Drift-Adjusted (%)"
+              "nativeQueryRef": "Difference (headline)",
+              "displayName": "Difference (headline)"
             }
           ]
         }
@@ -375,7 +378,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pre-Period Drift vs Real Change vs Headline P2 (%)'"
+                  "Value": "'Pre-Period Drift vs Toll Year vs Difference (%)'"
                 }
               }
             },
@@ -420,7 +423,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Comparison of P1-placebo (2023->2024), P1-real (2024->2025), and P2 = P1-real - P1-placebo'"
+                  "Value": "'2023\u21922024 (no toll), 2024\u21922025 (toll year), Difference (headline)'"
                 }
               }
             },

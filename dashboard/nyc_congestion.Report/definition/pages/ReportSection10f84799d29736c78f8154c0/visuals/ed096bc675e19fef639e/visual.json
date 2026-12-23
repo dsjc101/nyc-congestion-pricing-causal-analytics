@@ -72,7 +72,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "- Driver pay (O2) is per trip hour (on-trip seconds / 3600) and excludes waiting time; O2 P2 (+4.89%) is sensitive to a 2024 baseline dip.",
+                    "value": "- Driver pay (O2) is per trip hour (on-trip seconds / 3600) and excludes waiting time; O2 P2 (+4.89%) is sensitive to baseline.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10px",

@@ -3,9 +3,9 @@
   "name": "c9ae3c993436cbd72661",
   "position": {
     "x": 20,
-    "y": 390,
+    "y": 386,
     "z": 2400,
-    "height": 256,
+    "height": 252,
     "width": 612,
     "tabOrder": 2400
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "zones.borough",
-              "nativeQueryRef": "Borough"
+              "nativeQueryRef": "Borough",
+              "displayName": "Borough"
             }
           ]
         },
@@ -45,7 +46,8 @@
                 }
               },
               "queryRef": "zones.zone_group",
-              "nativeQueryRef": "Group"
+              "nativeQueryRef": "Group",
+              "displayName": "Group"
             }
           ]
         },
@@ -63,7 +65,8 @@
                 }
               },
               "queryRef": "zone_year.Zone DiD HVFHV Trips",
-              "nativeQueryRef": "DiD HVFHV Trips"
+              "nativeQueryRef": "DiD HVFHV Trips (M)",
+              "displayName": "DiD HVFHV Trips (M)"
             }
           ]
         }
@@ -145,6 +148,13 @@
               "expr": {
                 "Literal": {
                   "Value": "8.5D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             },
@@ -334,7 +344,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Treated (Manhattan <=60th) vs clean control zones'"
+                  "Value": "'Treated (Manhattan <=60th) vs clean control zones (millions)'"
                 }
               }
             },

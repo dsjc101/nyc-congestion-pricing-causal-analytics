@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Scope: HVFHV (Uber/Lyft) 38 treated vs 191 clean-control zones; Jan 1-4 excluded. Driver pay is per trip hour and excludes waiting time. Speed is Uber/Lyft pickups only. 2023 Yellow & Green never loaded.",
+                    "value": "Sample: HVFHV (Uber/Lyft) 38 treated vs 191 clean-control zones; Jan 1-4 excluded. Driver pay is per trip hour and excludes waiting time. Speed is Uber/Lyft pickups only. 2023 Yellow & Green never loaded.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10px",

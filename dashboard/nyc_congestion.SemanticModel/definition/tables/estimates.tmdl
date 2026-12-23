@@ -1,4 +1,4 @@
-/// Pre-registered DiD estimates parsed from docs/*results.md (Step 5a, 5b, 5c).
+/// Pre-specified DiD estimates parsed from docs/*results.md (Step 5a, 5b, 5c).
 table estimates
 	lineageTag: 7be0f1f4-7981-40c7-adab-00f177119090
 
@@ -63,6 +63,33 @@ table estimates
 	measure 'P2 Drift-Adjusted (%)' = CALCULATE ( MAX ( estimates[estimate] ), estimates[weighting] = "unweighted", estimates[spec] IN { "P2 (stacked)", "O1 P2 (headline)", "O2 P2 (headline)" } )
 		formatString: +0.00;-0.00;0.00
 		lineageTag: a5362ae0-e8c2-48f0-aba1-20daee667248
+
+	measure 'Est.' =
+			VAR _u = SELECTEDVALUE ( estimates[unit] )
+			VAR _v = SELECTEDVALUE ( estimates[estimate] )
+			RETURN IF ( ISBLANK ( _v ), BLANK (), IF ( _u = "pp", FORMAT ( _v, "+0.0000;-0.0000;0.0000" ), FORMAT ( _v, "+0.00;-0.00;0.00" ) ) )
+		lineageTag: e83d933a-e490-4897-9d1d-e1e796bfc025
+
+	measure 'CI Low' =
+			VAR _u = SELECTEDVALUE ( estimates[unit] )
+			VAR _v = SELECTEDVALUE ( estimates[ci_low] )
+			RETURN IF ( ISBLANK ( _v ), BLANK (), IF ( _u = "pp", FORMAT ( _v, "+0.0000;-0.0000;0.0000" ), FORMAT ( _v, "+0.00;-0.00;0.00" ) ) )
+		lineageTag: 8314b36b-201f-4edc-9dda-5ec2927459d7
+
+	measure 'CI High' =
+			VAR _u = SELECTEDVALUE ( estimates[unit] )
+			VAR _v = SELECTEDVALUE ( estimates[ci_high] )
+			RETURN IF ( ISBLANK ( _v ), BLANK (), IF ( _u = "pp", FORMAT ( _v, "+0.0000;-0.0000;0.0000" ), FORMAT ( _v, "+0.00;-0.00;0.00" ) ) )
+		lineageTag: dc315c01-53c1-4cb5-abd2-f2838c005d2b
+
+	measure p-value =
+			VAR _p = SELECTEDVALUE ( estimates[p_value] )
+			RETURN IF ( ISBLANK ( _p ), BLANK (), IF ( _p < 0.001, FORMAT ( _p, "0.000E+0" ), FORMAT ( _p, "0.0000" ) ) )
+		lineageTag: 07d2b90a-d180-4aa1-9553-ac41caed525c
+
+	measure 'Obs.' = SELECTEDVALUE ( estimates[n_obs] )
+		formatString: #,##0
+		lineageTag: bea243f7-05cd-4b0c-853e-5a1bf26d2239
 
 	column outcome
 		dataType: string

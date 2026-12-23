@@ -5,7 +5,7 @@
     "x": 648,
     "y": 104,
     "z": 2300,
-    "height": 274,
+    "height": 270,
     "width": 612,
     "tabOrder": 2300
   },
@@ -45,7 +45,8 @@
                 }
               },
               "queryRef": "monthly.Yellow Share (%)",
-              "nativeQueryRef": "Yellow Share (%)"
+              "nativeQueryRef": "Yellow Share",
+              "displayName": "Yellow Share"
             },
             {
               "field": {
@@ -59,7 +60,8 @@
                 }
               },
               "queryRef": "monthly.Uber/Lyft Share (%)",
-              "nativeQueryRef": "Uber/Lyft Share (%)"
+              "nativeQueryRef": "Uber/Lyft Share",
+              "displayName": "Uber/Lyft Share"
             }
           ]
         }
@@ -159,13 +161,6 @@
                 }
               }
             },
-            "axisType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Scalar'"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -197,6 +192,13 @@
               "expr": {
                 "Literal": {
                   "Value": "8.5D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             },

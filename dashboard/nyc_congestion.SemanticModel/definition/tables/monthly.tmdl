@@ -3,12 +3,12 @@ table monthly
 	lineageTag: 6dce0f0b-9e5a-47d5-b9a0-8f5e2ec09285
 
 	measure 'Total Trips' = SUM ( monthly[trips_main] )
-		formatString: #,##0
+		formatString: #,##0,,.00"M"
 		displayFolder: Base Sums
 		lineageTag: 89d2066f-851b-4228-b348-daa8de5580d0
 
 	measure 'Total Money Trips' = SUM ( monthly[money_trips] )
-		formatString: #,##0
+		formatString: #,##0,,.00"M"
 		displayFolder: Base Sums
 		lineageTag: d998bf33-e999-4aeb-bb3e-51817a260af9
 
@@ -38,17 +38,17 @@ table monthly
 		lineageTag: 2b02a028-e110-4345-a74f-988bf747dc6b
 
 	measure 'DiD Trips' = CALCULATE ( [Total Trips], monthly[service] = "fhvhv", monthly[in_did_sample] = TRUE () )
-		formatString: #,##0
+		formatString: #,##0,,.00"M"
 		displayFolder: HVFHV DiD Sample
 		lineageTag: 2fcddc9e-dfcd-4d25-b8c4-3197f6ce8963
 
 	measure 'DiD Treated Trips' = CALCULATE ( [DiD Trips], monthly[pu_group] = "treated" )
-		formatString: #,##0
+		formatString: #,##0,,.00"M"
 		displayFolder: HVFHV DiD Sample
 		lineageTag: 2c2b6f02-e438-481b-8f21-c658cea949c7
 
 	measure 'DiD Control Trips' = CALCULATE ( [DiD Trips], monthly[pu_group] = "control" )
-		formatString: #,##0
+		formatString: #,##0,,.00"M"
 		displayFolder: HVFHV DiD Sample
 		lineageTag: 6ccdd2d1-bc49-4d6f-8e05-986f55d01b1c
 
@@ -128,18 +128,18 @@ table monthly
 
 	/// Blank in 2023 because 2023 Yellow was never loaded.
 	measure 'Yellow Trips' = CALCULATE ( [Total Trips], monthly[service] = "yellow" )
-		formatString: #,##0
+		formatString: #,##0,,.00"M"
 		displayFolder: Descriptive Service Mix
 		lineageTag: 8c75d9e7-1b20-447a-ace7-a2db47690076
 
 	measure 'HVFHV Trips' = CALCULATE ( [Total Trips], monthly[service] = "fhvhv" )
-		formatString: #,##0
+		formatString: #,##0,,.00"M"
 		displayFolder: Descriptive Service Mix
 		lineageTag: f6b276ce-7969-4a90-b7c4-0115d5803ec9
 
 	/// Blank in 2023 because 2023 Green was never loaded.
 	measure 'Green Trips' = CALCULATE ( [Total Trips], monthly[service] = "green" )
-		formatString: #,##0
+		formatString: #,##0,,.00"M"
 		displayFolder: Descriptive Service Mix
 		lineageTag: 573a2454-a4d0-4bf2-82a9-7dd91b798d35
 
@@ -148,7 +148,7 @@ table monthly
 			    VALUES ( 'Date'[Year] ),
 			    IF ( ISBLANK ( [Yellow Trips] ), BLANK (), [Yellow Trips] + [HVFHV Trips] )
 			)
-		formatString: #,##0
+		formatString: #,##0,,.00"M"
 		displayFolder: Descriptive Service Mix
 		lineageTag: c68e1ad3-d54f-44cf-af05-dd39866569fc
 

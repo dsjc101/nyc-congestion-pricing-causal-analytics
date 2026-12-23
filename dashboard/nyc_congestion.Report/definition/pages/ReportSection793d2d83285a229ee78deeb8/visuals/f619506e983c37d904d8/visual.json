@@ -5,8 +5,8 @@
     "x": 20,
     "y": 12,
     "z": 1000,
-    "height": 76,
-    "width": 516,
+    "height": 80,
+    "width": 932,
     "tabOrder": 1000
   },
   "visual": {
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "HVFHV DiD sample volume & descriptive Yellow vs Uber/Lyft mix",
+                    "value": "HVFHV DiD sample volume (millions) & descriptive Yellow vs Uber/Lyft share (2024-2025)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11px",

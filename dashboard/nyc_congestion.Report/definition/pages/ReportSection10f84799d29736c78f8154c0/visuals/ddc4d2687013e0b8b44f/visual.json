@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "- Step 5a 2024-2025 TWFE (M1 = -9.38%) failed both the 2024 pre-trend Wald test (p = 5.147e-57) and the 2024 placebo test (p = 1.148e-11).",
+                    "value": "- Step 5a 2024-2025 TWFE (M1 = -9.38%) failed the 2024 pre-trend Wald test (p = 5.147e-57) and 2024 placebo test (p = 1.148e-11).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10px",
@@ -46,7 +46,20 @@
               {
                 "textRuns": [
                   {
-                    "value": "- Step 5b ingested 2023 HVFHV and estimated P1 (zone x calendar-month FE + date FE, zone-clustered SEs) and stacked P2 = P1-real - P1-placebo.",
+                    "value": "- Steps 5b and 5c were added after seeing the Step 5a results.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10px",
+                      "color": "#334155"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "- Step 5b added 2023 HVFHV, P1 (zone x month & date FE), and stacked P2 = P1-real minus P1-placebo.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10px",
@@ -72,20 +85,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "- P2 assumes the 2023->2024 treated-vs-control drift would have persisted linearly into 2024->2025.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10px",
-                      "color": "#334155"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "- Treated = 38 Manhattan zones <=60th St; Clean control = 191 non-zone pickups excluding dropoffs in treated/excluded zones.",
+                    "value": "- P2 assumes 2023->2024 drift persists linearly into 2024->2025; treated = 38 zones <=60th St, clean control = 191 non-zone pickups.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10px",

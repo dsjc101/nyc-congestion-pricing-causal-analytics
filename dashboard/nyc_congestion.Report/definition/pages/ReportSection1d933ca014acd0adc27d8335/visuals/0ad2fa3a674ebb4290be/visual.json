@@ -5,7 +5,7 @@
     "x": 438,
     "y": 104,
     "z": 2200,
-    "height": 304,
+    "height": 300,
     "width": 404,
     "tabOrder": 2200
   },
@@ -420,7 +420,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sensitive to 2024 baseline (+4.89% P2); excludes waiting time'"
+                  "Value": "'Sensitive to baseline (+4.89% P2); excludes waiting time'"
                 }
               }
             },

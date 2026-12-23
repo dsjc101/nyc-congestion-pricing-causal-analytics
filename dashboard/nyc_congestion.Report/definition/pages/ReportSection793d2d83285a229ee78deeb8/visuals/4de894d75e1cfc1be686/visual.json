@@ -3,9 +3,9 @@
   "name": "4de894d75e1cfc1be686",
   "position": {
     "x": 648,
-    "y": 390,
+    "y": 386,
     "z": 2500,
-    "height": 256,
+    "height": 252,
     "width": 612,
     "tabOrder": 2500
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Date.Year",
-              "nativeQueryRef": "Year"
+              "nativeQueryRef": "Year",
+              "displayName": "Year"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "monthly.Yellow Trips",
-              "nativeQueryRef": "Yellow Trips"
+              "nativeQueryRef": "Yellow (M)",
+              "displayName": "Yellow (M)"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "monthly.HVFHV Trips",
-              "nativeQueryRef": "HVFHV Trips"
+              "nativeQueryRef": "Uber/Lyft (M)",
+              "displayName": "Uber/Lyft (M)"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "monthly.Green Trips",
-              "nativeQueryRef": "Green Trips"
+              "nativeQueryRef": "Green (M)",
+              "displayName": "Green (M)"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "monthly.Yellow Share (%)",
-              "nativeQueryRef": "Yellow Share (%)"
+              "nativeQueryRef": "Yellow Share",
+              "displayName": "Yellow Share"
             },
             {
               "field": {
@@ -97,7 +102,8 @@
                 }
               },
               "queryRef": "monthly.Uber/Lyft Share (%)",
-              "nativeQueryRef": "Uber/Lyft Share (%)"
+              "nativeQueryRef": "Uber/Lyft Share",
+              "displayName": "Uber/Lyft Share"
             }
           ]
         }
@@ -341,7 +347,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Annual Service Totals (2023 Yellow & Green Not Loaded -> Blank)'"
+                  "Value": "'Annual Service Totals (Millions; 2023 Yellow & Green Blank)'"
                 }
               }
             },
