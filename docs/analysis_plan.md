@@ -87,3 +87,37 @@ Because `M2` (2024 joint Wald pre-trend test) and `M3` (2024 placebo test) faile
    - If $|\hat{\beta}_{\text{placebo}}| < 0.02$: report `P1-real` with a caveat.
    - If $0.02 \le |\hat{\beta}_{\text{placebo}}| < |\hat{\beta}_{\text{real}}|$: report both `P1-real` and `P2` (drift-adjusted).
    - If $|\hat{\beta}_{\text{placebo}}| \ge |\hat{\beta}_{\text{real}}|$: state that the effect cannot be identified.
+
+
+---
+
+## 5. Step 5c Outcome Specifications (Pre-Registered Before Estimation)
+
+Zone-day outcomes from `mart_zone_hour` (`service = 'fhvhv'`) using the exact same treated and control zone-pair definitions, calendar window (excluding January 1–4 in every year), fixed effects, and zone-level clustering as Step 5b (`P1` and `P2`):
+
+1. **Sample & Grid Handling:**
+   - **Treated:** `pu_group = 'treated'`, all destinations (`38` zones).
+   - **Control:** `pu_group = 'control'` AND `do_group NOT IN ('treated', 'excluded')` (`191` zones).
+   - **Calendar pairs (excluding `01-01` through `01-04` in every year):**
+     - `P1-placebo`: `2023-01-05..2023-12-31` vs `2024-01-05..2024-12-31` (`later_year = 2024`).
+     - `P1-real`: `2024-01-05..2024-12-31` vs `2025-01-05..2025-12-31` (`later_year = 2025`).
+     - `P2` (stacked): single stacked regression across `{placebo_23_24, real_24_25}`.
+   - **Zero-denominator and non-positive log-argument handling:**
+     - Construct the balanced `(zone_id x pickup_date)` grid over each pair window.
+     - Drop cells with zero/missing denominators (`sum_trip_seconds <= 0` or missing for `O1` and `O2`; `sum_base_fare <= 0` or missing for `O3`) and cells where a log outcome argument is non-positive (`sum_trip_miles <= 0` for `O1`; `sum_driver_pay <= 0` for `O2`), reporting exact dropped cell counts.
+
+2. **Zone-Day Outcomes (`mart_zone_hour` sums):**
+   - **O1 (Log Speed):**
+     $$\log(\text{speed}_{z,t}) = \log\left(\frac{\text{sum\_trip\_miles}_{z,t}}{\text{sum\_trip\_seconds}_{z,t} / 3600}\right)$$
+     *(Speed is measured only on Uber/Lyft HVFHV trips picked up in these zones.)*
+   - **O2 (Log Driver Pay per Trip Hour):**
+     $$\log(\text{pay\_per\_trip\_hour}_{z,t}) = \log\left(\frac{\text{sum\_driver\_pay}_{z,t}}{\text{sum\_trip\_seconds}_{z,t} / 3600}\right)$$
+     *(Driver pay is per trip hour and excludes waiting time.)*
+   - **O3 (Tip Rate, in levels):**
+     $$\text{tip\_rate}_{z,t} = \frac{\text{sum\_tips}_{z,t}}{\text{sum\_base\_fare}_{z,t}}$$
+     Estimated in levels and reported in percentage points (`100 x beta`).
+
+3. **Estimators, Robustness & Reporting:**
+   - For each outcome (`O1`, `O2`, `O3`), estimate **P1-placebo** (`2023` vs `2024`), **P1-real** (`2024` vs `2025`), and **P2** (stacked `P1-real - P1-placebo`), with `zone x calendar-month` FE and `date` FE for `P1`, `(zone x calendar-month x pair)` FE and `(date x pair)` FE for `P2`, and standard errors clustered by `zone_id`.
+   - **Robustness:** Re-estimate `P1-placebo`, `P1-real`, and `P2` for every outcome weighted by zone-day `money_trips` (`SUM(money_trips)`).
+   - **Headline & Reporting:** `P2` is the headline estimate for every outcome. All results (including null estimates) are reported in `docs/outcome_results.md`, along with monthly treated-minus-control gap plots in `docs/outcome_gaps.png`. No outcomes or specifications may be altered after viewing estimates, and all interpretations describe conditional relative differences without causal claims.
