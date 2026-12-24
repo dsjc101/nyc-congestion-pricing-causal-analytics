@@ -82,20 +82,21 @@ Download footprint is `19,109,475,344` bytes (`17.80 GiB` / `19.11 GB`) across t
 
 ## Exact Steps to Reproduce
 
-Built and tested on **Python 3.12.1** (Windows PowerShell). Total TLC download size is **`17.80 GiB` / `19.11 GB`** (`19,109,475,344` bytes across `84` trip Parquet files + `2` reference files; `19,110,510,249` bytes total). Zone groups in [`docs/zone_classification.csv`](docs/zone_classification.csv) are committed and locked, and running the reporting and analysis scripts below overwrites files in `docs/`.
+Built and tested on **Python 3.12.1** (Windows PowerShell). The download is about **19.1 GB** across `84` trip Parquet files and `2` zone reference files. Zone groups in [`docs/zone_classification.csv`](docs/zone_classification.csv) are committed and locked, and running the reporting and analysis scripts below overwrites files in `docs/`.
 
 ```powershell
 # 1. Python 3.12.1 environment (tested on Windows PowerShell)
-python -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements-lock.txt
 
-# 2. Download TLC Parquet & reference files (~17.80 GiB / 19.11 GB total: 2024-2025 all services + 2023 HVFHV)
+# 2. Download TLC Parquet & reference files (~19.1 GB total: 2024-2025 all services + 2023 HVFHV)
 python scripts\download.py
 python scripts\download.py --hvfhv-2023
 
 # 3. Inspect raw schemas & build dbt warehouse in DuckDB (data/warehouse/nyc.duckdb; run from repo root)
 python scripts\schema_report.py
+New-Item -ItemType Directory -Force data\warehouse
 dbt build --project-dir dbt --profiles-dir dbt
 
 # 4. Run staging reconciliation, diagnostics, and mart checks (overwrites docs/*.md)
