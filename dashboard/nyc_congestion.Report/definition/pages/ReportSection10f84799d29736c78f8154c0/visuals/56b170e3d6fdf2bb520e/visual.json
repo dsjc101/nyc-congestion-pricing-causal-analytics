@@ -152,6 +152,50 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "estimates"
+                  }
+                },
+                "Property": "outcome"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "estimates"
+                  }
+                },
+                "Property": "spec"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "estimates"
+                  }
+                },
+                "Property": "weighting"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -405,7 +449,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'All Pre-Specified Model Specifications (Steps 5a, 5b, 5c \u2014 28 Estimates)'"
+                  "Value": "'All Model Specifications (Steps 5a, 5b, 5c \u2014 28 Estimates)'"
                 }
               }
             },

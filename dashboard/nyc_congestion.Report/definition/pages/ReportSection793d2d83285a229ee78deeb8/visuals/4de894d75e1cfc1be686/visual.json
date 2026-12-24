@@ -392,7 +392,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reconciles to mart_zone_hour; blank in 2023 indicates unloaded data, never zero'"
+                  "Value": "'Shares are per year; reconciles to mart_zone_hour (2023 Yellow & Green unloaded, kept blank)'"
                 }
               }
             },

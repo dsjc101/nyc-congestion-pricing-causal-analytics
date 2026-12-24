@@ -152,17 +152,27 @@ table monthly
 		displayFolder: Descriptive Service Mix
 		lineageTag: c68e1ad3-d54f-44cf-af05-dd39866569fc
 
-	/// Descriptive only. Blank in 2023 because 2023 Yellow was never loaded.
-	measure 'Yellow Share (%)' = DIVIDE ( [Yellow Trips], [Yellow + HVFHV Trips (2024-2025)] )
+	/// Descriptive only. Blank in 2023 because 2023 Yellow was never loaded, and blank on Total row (shares are per year).
+	measure 'Yellow Share (%)' =
+			IF (
+			    ISINSCOPE ( 'Date'[Year] ) || ISINSCOPE ( 'Date'[YearMonth] ),
+			    DIVIDE ( [Yellow Trips], [Yellow + HVFHV Trips (2024-2025)] ),
+			    BLANK ()
+			)
 		formatString: 0.0%
 		displayFolder: Descriptive Service Mix
 		lineageTag: 519710d6-6cf7-467c-802a-1a3a0445940f
 
-	/// Descriptive only. Blank in 2023 because 2023 Yellow was never loaded.
+	/// Descriptive only. Blank in 2023 because 2023 Yellow was never loaded, and blank on Total row (shares are per year).
 	measure 'Uber/Lyft Share (%)' =
 			VAR _denom = [Yellow + HVFHV Trips (2024-2025)]
 			VAR _num = SUMX ( VALUES ( 'Date'[Year] ), IF ( ISBLANK ( [Yellow Trips] ), BLANK (), [HVFHV Trips] ) )
-			RETURN DIVIDE ( _num, _denom )
+			RETURN
+			    IF (
+			        ISINSCOPE ( 'Date'[Year] ) || ISINSCOPE ( 'Date'[YearMonth] ),
+			        DIVIDE ( _num, _denom ),
+			        BLANK ()
+			    )
 		formatString: 0.0%
 		displayFolder: Descriptive Service Mix
 		lineageTag: 98823712-7101-46eb-8509-5a5087cedad3

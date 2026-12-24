@@ -1,4 +1,4 @@
-/// Pre-specified DiD estimates parsed from docs/*results.md (Step 5a, 5b, 5c).
+/// DiD estimates parsed from docs/*results.md (Step 5a fixed before any results; Steps 5b and 5c added afterwards).
 table estimates
 	lineageTag: 7be0f1f4-7981-40c7-adab-00f177119090
 
@@ -97,6 +97,23 @@ table estimates
 		lineageTag: e2e54c90-588e-4cbc-b822-903100cb1074
 		summarizeBy: none
 		sourceColumn: outcome
+		sortByColumn: outcome_sort
+
+	column outcome_sort =
+			SWITCH (
+			    TRUE (),
+			    estimates[source_doc] = "docs/did_results.md", 1,
+			    estimates[source_doc] = "docs/preperiod_results.md", 2,
+			    LEFT ( estimates[spec], 2 ) = "O1", 3,
+			    LEFT ( estimates[spec], 2 ) = "O2", 4,
+			    LEFT ( estimates[spec], 2 ) = "O3", 5,
+			    99
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9f3c7e1a-4b2d-4c8e-9a1b-3f5d7e9c1a2b
+		summarizeBy: none
 
 	column spec
 		dataType: string

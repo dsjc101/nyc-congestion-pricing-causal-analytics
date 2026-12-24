@@ -299,7 +299,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'HVFHV DiD Sample Trips by Borough (zone_year)'"
+                  "Value": "'HVFHV DiD Sample Trips by Borough'"
                 }
               }
             },
